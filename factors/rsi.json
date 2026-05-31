@@ -1,0 +1,7 @@
+{
+  "name": "rsi",
+  "code": "def calculate(prices, volumes, timestamps):\n    if len(prices) < 2:\n        return 50.0\n    \n    window = min(14, len(prices) - 1)\n    if window < 1:\n        return 50.0\n    \n    gains = []\n    losses = []\n    \n    for i in range(len(prices) - window, len(prices)):\n        change = prices[i] - prices[i-1]\n        if change > 0:\n            gains.append(change)\n            losses.append(0.0)\n        else:\n            gains.append(0.0)\n            losses.append(abs(change))\n    \n    avg_gain = sum(gains) / window if gains else 0.0\n    avg_loss = sum(losses) / window if losses else 0.0\n    \n    if avg_loss == 0:\n        return 100.0\n    \n    rs = avg_gain / avg_loss\n    return 100.0 - (100.0 / (1.0 + rs))",
+  "description": "14-period Relative Strength Index",
+  "return_type": "DOUBLE",
+  "parameters": ["DOUBLE[]", "DOUBLE[]", "BIGINT[]"]
+}

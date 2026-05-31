@@ -1,0 +1,7 @@
+{
+  "name": "bollinger_width",
+  "code": "def calculate(prices, volumes, timestamps):\n    if len(prices) < 2:\n        return 0.0\n    \n    window = min(20, len(prices))\n    if window < 2:\n        return 0.0\n    \n    recent_prices = prices[-window:]\n    mean = sum(recent_prices) / window\n    variance = sum((p - mean) ** 2 for p in recent_prices) / window\n    std = variance ** 0.5\n    \n    upper_band = mean + 2 * std\n    lower_band = mean - 2 * std\n    \n    return (upper_band - lower_band) / mean",
+  "description": "Bollinger Bands Width (normalized)",
+  "return_type": "DOUBLE",
+  "parameters": ["DOUBLE[]", "DOUBLE[]", "BIGINT[]"]
+}

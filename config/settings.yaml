@@ -1,0 +1,37 @@
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  stream_name: stock_ticks
+  consumer_group: factor_consumers
+  max_stream_length: 100000
+
+duckdb:
+  db_path: factors.db
+  table_name: stock_factors
+
+postgresql:
+  host: localhost
+  port: 5432
+  database: backtest_db
+  user: postgres
+  password: postgres
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+consumer:
+  num_shards: 4
+  batch_size: 100
+  poll_timeout: 1000
+
+sandbox:
+  max_execution_time: 5
+  memory_limit_mb: 128
+
+backtest:
+  max_workers: 4
+  default_initial_capital: 100000
+  default_stop_loss: 0.05
+  result_table: backtest_results

@@ -1,0 +1,7 @@
+{
+  "name": "ma",
+  "code": "def calculate(prices, volumes, timestamps):\n    if len(prices) == 0:\n        return 0.0\n    window = min(20, len(prices))\n    return sum(prices[-window:]) / window",
+  "description": "20-period Simple Moving Average",
+  "return_type": "DOUBLE",
+  "parameters": ["DOUBLE[]", "DOUBLE[]", "BIGINT[]"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "vwap",
+  "code": "def calculate(prices, volumes, timestamps):\n    if len(prices) == 0 or sum(volumes) == 0:\n        return 0.0\n    \n    total_pv = sum(p * v for p, v in zip(prices, volumes))\n    total_v = sum(volumes)\n    \n    return total_pv / total_v",
+  "description": "Volume Weighted Average Price",
+  "return_type": "DOUBLE",
+  "parameters": ["DOUBLE[]", "DOUBLE[]", "BIGINT[]"]
+}
